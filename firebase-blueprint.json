@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public creator profile with stats, bio, and monetization tier (zero PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "username": { "type": "string", "description": "Public handle (3-40 chars)." },
+        "displayName": { "type": "string", "description": "Public creator name (1-60 chars)." },
+        "bio": { "type": "string", "description": "Profile bio (0-240 chars)." },
+        "avatarRef": { "type": "string", "description": "Drawable key, https URL, or compressed JPEG data URI." },
+        "followersCount": { "type": "integer", "description": "Total followers count." },
+        "followingCount": { "type": "integer", "description": "Total following count." },
+        "postsCount": { "type": "integer", "description": "Total created posts count." },
+        "creatorTier": { "type": "string", "enum": ["STANDARD", "PREMIUM"], "description": "Creator monetization tier." },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"], "description": "Account moderation status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "username", "displayName", "bio", "avatarRef", "followersCount", "followingCount", "postsCount", "creatorTier", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivateSettings": {
+      "title": "UserPrivateSettings",
+      "description": "Strictly owner-only private user settings, email, blocked users, and subscription state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "email": { "type": "string", "description": "Owner email (PII isolated)." },
+        "blockedUserIds": { "type": "array", "description": "List of blocked creator IDs (max 100)." },
+        "premiumPlan": { "type": "string", "enum": ["FREE", "PRO_MONTHLY", "PRO_ANNUAL"], "description": "Subscription tier." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "blockedUserIds", "premiumPlan", "updatedAt"]
+    },
+    "PinPost": {
+      "title": "PinPost",
+      "description": "Visual discovery post (image or video pin) in the Pinspiration feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "authorName": { "type": "string", "description": "Creator display name." },
+        "authorUsername": { "type": "string", "description": "Creator handle." },
+        "authorAvatarRef": { "type": "string", "description": "Creator avatar ref." },
+        "title": { "type": "string", "description": "Post title (1-120 chars)." },
+        "description": { "type": "string", "description": "Post description (0-800 chars)." },
+        "category": { "type": "string", "description": "Explore category name." },
+        "hashtags": { "type": "array", "description": "Up to 12 hashtag strings." },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"], "description": "Media format." },
+        "mediaRef": { "type": "string", "description": "Drawable ref, https URL, or compressed JPEG data URI." },
+        "videoUrl": { "type": "string", "description": "Optional video playback URL or URI." },
+        "aspectRatio": { "type": "number", "description": "Width-to-height ratio (0.5 to 2.0)." },
+        "sourceLink": { "type": "string", "description": "Optional external source link." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"], "description": "Visibility scope." },
+        "downloadAllowed": { "type": "boolean", "description": "Whether viewers may download this image." },
+        "featured": { "type": "boolean", "description": "Admin-curated trending featured flag." },
+        "sponsored": { "type": "boolean", "description": "Admin-controlled sponsored post flag." },
+        "likesCount": { "type": "integer", "description": "Like counter." },
+        "savesCount": { "type": "integer", "description": "Save counter." },
+        "commentsCount": { "type": "integer", "description": "Comment counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["authorId", "authorName", "authorUsername", "authorAvatarRef", "title", "description", "category", "hashtags", "mediaType", "mediaRef", "videoUrl", "aspectRatio", "sourceLink", "visibility", "downloadAllowed", "featured", "sponsored", "likesCount", "savesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "Board": {
+      "title": "Board",
+      "description": "Personal or public mood board collection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Board owner UID." },
+        "title": { "type": "string", "description": "Board title (1-80 chars)." },
+        "description": { "type": "string", "description": "Board description (0-300 chars)." },
+        "coverRef": { "type": "string", "description": "Board cover image ref." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"], "description": "Visibility scope." },
+        "pinsCount": { "type": "integer", "description": "Number of saved pins in this board." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "title", "description", "coverRef", "visibility", "pinsCount", "createdAt", "updatedAt"]
+    },
+    "SavedPost": {
+      "title": "SavedPost",
+      "description": "User-scoped record linking a saved pin to a personal board.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "postId": { "type": "string", "description": "Saved post ID." },
+        "boardId": { "type": "string", "description": "Board ID or empty string." },
+        "postTitle": { "type": "string", "description": "Denormalized pin title." },
+        "postMediaRef": { "type": "string", "description": "Denormalized pin media ref." },
+        "postCategory": { "type": "string", "description": "Denormalized pin category." },
+        "postAspectRatio": { "type": "number", "description": "Denormalized aspect ratio." },
+        "savedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "postId", "boardId", "postTitle", "postMediaRef", "postCategory", "postAspectRatio", "savedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like record owned by a user for a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Liker UID." },
+        "postId": { "type": "string", "description": "Target post ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment or threaded reply on a pin.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Target post ID." },
+        "authorId": { "type": "string", "description": "Commenter UID." },
+        "authorName": { "type": "string", "description": "Commenter display name." },
+        "authorAvatarRef": { "type": "string", "description": "Commenter avatar ref." },
+        "parentCommentId": { "type": "string", "description": "Parent comment ID for replies, or empty string." },
+        "text": { "type": "string", "description": "Comment body (1-500 chars)." },
+        "status": { "type": "string", "enum": ["VISIBLE", "HIDDEN"], "description": "Moderation status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["postId", "authorId", "authorName", "authorAvatarRef", "parentCommentId", "text", "status", "createdAt", "updatedAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Follower relationship between a user and a creator.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "Follower UID." },
+        "followedId": { "type": "string", "description": "Followed creator UID." },
+        "followedName": { "type": "string", "description": "Denormalized followed creator name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["followerId", "followedId", "followedName", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Real-time notification for follows, likes, comments, replies, and trends.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "description": "Recipient UID." },
+        "actorId": { "type": "string", "description": "Actor UID." },
+        "actorName": { "type": "string", "description": "Actor display name." },
+        "type": { "type": "string", "enum": ["FOLLOW", "LIKE", "COMMENT", "REPLY", "NEW_POST", "TRENDING"], "description": "Notification type." },
+        "targetPostId": { "type": "string", "description": "Optional related post ID." },
+        "message": { "type": "string", "description": "Notification message text." },
+        "readState": { "type": "boolean", "description": "Whether the notification has been read." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "targetPostId", "message", "readState", "createdAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Direct message between two creators, optionally sharing a pin.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "description": "Deterministic thread identifier." },
+        "senderId": { "type": "string", "description": "Sender UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "recipientId": { "type": "string", "description": "Recipient UID." },
+        "recipientName": { "type": "string", "description": "Recipient display name." },
+        "participantIds": { "type": "array", "description": "Exactly 2 participant UIDs." },
+        "body": { "type": "string", "description": "Message text (1-1000 chars)." },
+        "sharedPostId": { "type": "string", "description": "Optional shared pin ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["threadId", "senderId", "senderName", "recipientId", "recipientName", "participantIds", "body", "sharedPostId", "createdAt"]
+    },
+    "CategoryItem": {
+      "title": "CategoryItem",
+      "description": "Explore category entry managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category display name." },
+        "slug": { "type": "string", "description": "URL-safe category slug." },
+        "accentHex": { "type": "string", "description": "Hex accent color." },
+        "sortOrder": { "type": "integer", "description": "Display order." },
+        "active": { "type": "boolean", "description": "Whether category is active." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "slug", "accentHex", "sortOrder", "active", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted moderation report for posts, comments, or users.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "description": "Reporter UID." },
+        "targetType": { "type": "string", "enum": ["POST", "COMMENT", "USER"], "description": "Reported resource type." },
+        "targetId": { "type": "string", "description": "Reported resource ID." },
+        "reason": { "type": "string", "description": "Report reason." },
+        "details": { "type": "string", "description": "Additional report context." },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"], "description": "Moderation state." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Platform-wide monetization, ads, and moderation toggles managed by admins.",
+      "type": "object",
+      "properties": {
+        "bannerAdsEnabled": { "type": "boolean" },
+        "nativeAdsEnabled": { "type": "boolean" },
+        "sponsoredPostsEnabled": { "type": "boolean" },
+        "promoHeadline": { "type": "string" },
+        "promoCta": { "type": "string" },
+        "premiumPriceMonthly": { "type": "string" },
+        "downloadsGloballyEnabled": { "type": "boolean" },
+        "maintenanceBanner": { "type": "string" },
+        "publicReadable": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()." }
+      },
+      "required": ["bannerAdsEnabled", "nativeAdsEnabled", "sponsoredPostsEnabled", "promoHeadline", "promoCta", "premiumPriceMonthly", "downloadsGloballyEnabled", "maintenanceBanner", "publicReadable", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateSettings" },
+      "description": "Strictly owner-only PII, blocked users, and subscription state."
+    },
+    "/users/{userId}/saved_posts/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedPost" },
+      "description": "User's saved pins organized by board."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Real-time per-user notifications."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/PinPost" },
+      "description": "Visual discovery posts (images and videos)."
+    },
+    "/boards/{boardId}": {
+      "schema": { "$ref": "#/entities/Board" },
+      "description": "Personal and public mood boards."
+    },
+    "/likes/{likeId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user post likes."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Post comments and threaded replies."
+    },
+    "/followers/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Creator follow relationships."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Direct user messages and shared pins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryItem" },
+      "description": "Explore discovery categories."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Content moderation reports."
+    },
+    "/platform_config/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Admin-managed monetization and platform settings."
+    }
+  }
+}

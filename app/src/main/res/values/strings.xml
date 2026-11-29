@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Pinspiration</string>
+    <string name="tagline">Discover. Save. Create. Inspire.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_explore">Explore</string>
+    <string name="tab_create">Create</string>
+    <string name="tab_messages">Messages</string>
+    <string name="tab_profile">Profile</string>
+    <string name="search_placeholder">Search ideas, creators, #tags…</string>
+    <string name="save_action">Save</string>
+    <string name="saved_action">Saved</string>
+    <string name="share_action">Share</string>
+    <string name="follow_action">Follow</string>
+    <string name="following_action">Following</string>
+    <string name="download_action">Download</string>
+    <string name="publish_pin">Publish Pin</string>
+    <string name="create_board">New Board</string>
+    <string name="admin_dashboard">Admin Console</string>
+</resources>

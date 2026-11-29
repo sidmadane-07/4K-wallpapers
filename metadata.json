@@ -1,0 +1,6 @@
+{
+  "name": "Pinspiration",
+  "description": "Discover. Save. Create. Inspire. Visual discovery, mood boards, and creator community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
